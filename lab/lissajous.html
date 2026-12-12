@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissajous</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// A slow oscilloscope-style Lissajous figure. No front matter in this file,
+// so Jekyll copies it as it is.
+var c = document.getElementById("c");
+var ctx = c.getContext("2d");
+function resize() { c.width = innerWidth; c.height = innerHeight; }
+addEventListener("resize", resize);
+resize();
+
+var t = 0;
+function frame() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0, 0, c.width, c.height);
+  var w = c.width / 2, h = c.height / 2, r = Math.min(w, h) * 0.8;
+  var a = 3, b = 2, phase = t * 0.3;
+  ctx.strokeStyle = "#39ff88";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (var i = 0; i <= 600; i++) {
+    var s = (i / 600) * Math.PI * 2;
+    var x = w + r * Math.sin(a * s + phase);
+    var y = h + r * Math.sin(b * s);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  t += 0.016;
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

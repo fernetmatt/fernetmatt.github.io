@@ -1,0 +1,15 @@
+title: fernetmatt
+author: Matt
+description: The life of an irreverent software engineer.
+url: "https://fernetmatt.github.io"
+baseurl: ""
+
+permalink: /:year/:month/:title/
+markdown: kramdown
+highlighter: rouge
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

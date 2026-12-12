@@ -1,0 +1,21 @@
+---
+layout: post
+title: Game of Life in 60 lines of JS
+published: false
+---
+<p>This post is an HTML file, not Markdown. I can put any tag here, for example a
+<code>&lt;canvas&gt;</code> and a <code>&lt;script&gt;</code>.</p>
+
+<p>Click on the grid to draw cells. Press the button to start or stop.</p>
+
+<canvas id="life" width="600" height="360" style="background:#111;cursor:crosshair"></canvas>
+<p>
+  <button id="life-toggle">start</button>
+  <button id="life-random">random</button>
+  <button id="life-clear">clear</button>
+</p>
+
+<p>The rules: a live cell with 2 or 3 live neighbours stays alive.
+A dead cell with exactly 3 live neighbours becomes alive. All other cells die.</p>
+
+<script src="/assets/posts/life/life.js"></script>

@@ -1,0 +1,46 @@
+/* Plain and readable. No frameworks. */
+:root {
+  --fg: #222;
+  --bg: #fdfdf8;
+  --muted: #777;
+  --link: #1a4fb3;
+  --code-bg: #f0efe8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #ddd;
+    --bg: #161616;
+    --muted: #888;
+    --link: #8ab4f8;
+    --code-bg: #242424;
+  }
+}
+html { font-size: 17px; }
+body {
+  max-width: 42em;
+  margin: 2em auto;
+  padding: 0 1em;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+}
+a { color: var(--link); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-bottom: 2em; }
+header .name { font-weight: bold; font-size: 1.3em; color: var(--fg); text-decoration: none; }
+header nav a { margin-left: 1em; }
+h1 { font-size: 1.6em; line-height: 1.2; margin-bottom: 0.2em; }
+h2 { font-size: 1.25em; margin-top: 1.8em; }
+.meta, footer, .back, .posts .date { color: var(--muted); font-size: 0.9em; }
+hr { border: 0; border-top: 1px solid var(--muted); opacity: 0.4; }
+footer { margin-top: 3em; }
+pre, code { font-family: Menlo, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); }
+pre { padding: 0.8em; overflow-x: auto; }
+code { padding: 0.1em 0.3em; }
+pre code { padding: 0; }
+img, canvas, iframe, video { max-width: 100%; }
+iframe { border: 1px solid var(--muted); }
+blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--muted); color: var(--muted); }
+.posts { list-style: none; padding: 0; }
+.posts li { margin: 0.5em 0; }
+.posts .date { display: inline-block; min-width: 7.5em; font-family: Menlo, Consolas, monospace; }
